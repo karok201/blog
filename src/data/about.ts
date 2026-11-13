@@ -8,11 +8,21 @@ export interface Job {
   grades?: { title: string; period: Text }[];
 }
 
+interface FeaturedHackathon {
+  image: 'sberbiznesvaib' | 'mts' | 'spring';
+  title?: string;
+  badge: string;
+  description: string;
+  result: string;
+  article?: string;
+}
+
 export interface Hackathon {
   when: Text;
   event: Text;
   result: Text;
   project?: { name: Text; about: Text; stack: string[] };
+  featured?: FeaturedHackathon;
 }
 
 export const INTRO: Text = {
@@ -45,6 +55,12 @@ export const HACKATHONS: Hackathon[] = [
     when: { ru: '2026', en: '2026' },
     event: { ru: 'MTS True Tech Hack', en: 'MTS True Tech Hack' },
     result: { ru: 'Финалисты среди 1000 команд, финал в Москве', en: 'Finalists out of 1,000 teams, final in Moscow' },
+    featured: {
+      image: 'mts',
+      badge: 'Финал · 2026',
+      description: 'Собрали WikiLive для MWS Tables. В базе знаний можно вместе редактировать таблицы и искать ответы с помощью ИИ.',
+      result: 'Вышли в финал среди 1 000 команд',
+    },
     project: {
       name: { ru: 'WikiLive для MWS Tables', en: 'WikiLive for MWS Tables' },
       about: {
@@ -70,6 +86,13 @@ export const HACKATHONS: Hackathon[] = [
   {
     when: { ru: 'Весна 2025', en: 'Spring 2025' },
     event: { ru: 'Хакатон «Весна» ДГТУ, кейс ТНС энерго', en: 'DSTU “Vesna” hackathon, TNS Energo case' },
+    featured: {
+      image: 'spring',
+      title: '«Весна» ДГТУ',
+      badge: 'Победа · 2025',
+      description: 'Сделали ТНС Кворум для удалённых заседаний совета директоров. Голоса фиксируются в блокчейне.',
+      result: '75 000 ₽ за победу в кейсе ТНС энерго',
+    },
     result: { ru: 'Победа', en: 'Winner' },
     project: {
       name: { ru: 'ТНС Кворум', en: 'TNS Kvorum' },
@@ -103,4 +126,45 @@ export const HACKATHONS: Hackathon[] = [
     event: { ru: 'Cyber Garden School, кейс Гринатома', en: 'Cyber Garden School, Greenatom case' },
     result: { ru: 'Победа', en: 'Winner' },
   },
+];
+
+export const HOME_HIGHLIGHTS = [
+  {
+    date: '2026-09',
+    period: 'Сен 2026',
+    title: 'Senior 1 · Lachestry',
+    description: 'Текущая роль с сентября 2026.',
+  },
+  {
+    date: '2024-09',
+    period: '2024–2026',
+    title: 'Middle · Lachestry',
+    description: 'За год вырос с Middle 1 до Middle 3.',
+  },
+  {
+    date: '2023-03',
+    period: '2023–2024',
+    title: 'Junior · Lachestry',
+    description: 'Пришёл в команду в марте 2023 и за год прошёл три уровня Junior.',
+  },
+  {
+    date: '2022-08',
+    period: 'Авг — дек 2022',
+    title: 'IT Delta',
+    description: 'Первый опыт работы разработчиком.',
+  },
+];
+
+export const HOME_ACHIEVEMENTS: (FeaturedHackathon & { title: string })[] = [
+  {
+    image: 'sberbiznesvaib',
+    title: 'СберБизнесВайб',
+    badge: 'Победа · 2026',
+    description: 'Впятером за семь часов собрали систему, которая проверяет документы на субсидию и показывает специалисту расхождения.',
+    result: '50 000 ₽ на развитие проекта',
+    article: 'sberbiznesvaib',
+  },
+  ...HACKATHONS.flatMap(({ event, featured }) =>
+    featured ? [{ ...featured, title: featured.title ?? event.ru }] : [],
+  ),
 ];

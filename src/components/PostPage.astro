@@ -17,11 +17,12 @@ const t = T[lang];
 const other: Lang = lang === 'ru' ? 'en' : 'ru';
 const { title, description, date, tags, cover } = post.data;
 const { Content } = await render(post);
+const indexHref = url(`${lang}/`) + (lang === 'ru' ? '#blog' : '');
 const altHref = translation ? url(`${other}/${slugOf(translation)}/`) : undefined;
 ---
 
 <Base lang={lang} title={title} description={description} altHref={altHref}>
-  <a class="back" href={url(`${lang}/`)}>‹ {t.back}</a>
+  <a class="back" href={indexHref}>‹ {t.back}</a>
   <article>
     <header class="post-head">
       <div class="meta">

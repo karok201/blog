@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { SITE, T } from '../config';
+import { HOME_ACHIEVEMENTS, HOME_HIGHLIGHTS, JOBS } from '../data/about';
+import { formatDate, getPosts, readingTime, slugOf, url } from '../utils';
+import stadium from '../assets/homepage/stadium.webp';
+import mtsTeam from '../assets/homepage/mts-team.jpg';
+import springTeam from '../assets/homepage/spring-team.jpg';
+import sberTeam from '../assets/sberbiznesvaib/team.jpg';
+import '../styles/homepage.css';
+
+const [firstName, ...surname] = SITE.author.ru.split(' ');
+const lastName = surname.join(' ');
+const grades = JOBS.find(({ company }) => company === 'Lachestry')?.grades;
+const posts = await getPosts('ru');
+const postDate = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const achievementImages = {
+  sberbiznesvaib: { src: sberTeam, alt: 'Команда с сертификатом СберБизнесВайб' },
+  mts: { src: mtsTeam, alt: 'Команда на MTS True Tech Hack с флагом ИКТИБ ЮФУ' },
+  spring: { src: springTeam, alt: 'Команда на хакатоне «Весна» с флагом и призом ТНС энерго' },
+};
+---
+
+<Base lang="ru" title="Разработчик и автор блога" description="Senior-разработчик в Lachestry, капитан команды «Хардкод». Пишу о работе, жизни и ИИ." layout="homepage">
+  <Fragment slot="header">
+    <a class="skip-link" href="#main">К содержанию</a>
+    <header class="site-head wrap">
+      <nav class="site-nav" aria-label="Разделы главной">
+        <a href="#career">Карьера</a><a href="#projects">Достижения</a><a href="#blog">Блог</a>
+      </nav>
+      <a class="brand" href={url('ru/')} aria-label={`${SITE.logo} — главная`}>{SITE.logo}.</a>
+      {SITE.telegram && <a class="contact" href={`https://t.me/${SITE.telegram}`}>Telegram <span class="arrow" aria-hidden="true">↗</span></a>}
+    </header>
+  </Fragment>
+  <section class="hero-band" aria-labelledby="name">
+    <figure class="stadium-hero">
+      <img class="stadium-wide" src={stadium.src} width={stadium.width} height={stadium.height} alt="Никита Бабиченко держится обеими руками за поручень на стадионе" fetchpriority="high" decoding="async" />
+    </figure>
+    <div class="hero wrap">
+      <h1 id="name"><span class="first-name">{firstName}</span> <span class="last-name">{lastName}</span></h1>
+      <div class="hero-lead">
+        <p><strong>Senior-разработчик</strong> <span>в Lachestry</span></p>
+        <a class="button" href="#blog">Читать блог <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note">
+        <p><strong>Капитан команды «Хардкод».</strong> Пишу о работе, жизни и о том, как использую ИИ.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="jump-band">
+    <nav class="jump-nav wrap" aria-label="Содержание главной">
+      <a href="#career"><span><b>Карьера</b><small>От Junior до Senior</small></span><span aria-hidden="true">↘</span></a>
+      <a href="#projects"><span><b>Достижения</b><small>Хакатоны команды «Хардкод»</small></span><span aria-hidden="true">↘</span></a>
+      <a href="#blog"><span><b>Блог</b><small>Последние записи</small></span><span aria-hidden="true">↘</span></a>
+    </nav>
+  </div>
+
+  <section class="career-band" id="career" aria-labelledby="career-title">
+    <div class="career-layout wrap">
+      <div class="career-heading">
+        <p class="eyebrow">Карьера</p>
+        <h2 id="career-title">От Junior<br /> до Senior</h2>
+        <p class="career-deck">В Lachestry с марта 2023 года. До Senior 1 вырос за 3,5 года.</p>
+        <a class="small-link career-more" href={url('ru/about/')}>Подробнее обо мне <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="career-copy">
+        <ol class="timeline">
+          {HOME_HIGHLIGHTS.map(({ date, period, title, description }) => (
+            <li>
+              <time datetime={date}>{period}</time>
+              <div><strong>{title}</strong><p>{description}</p></div>
+            </li>
+          ))}
+        </ol>
+        {grades && (
+          <details class="career-details">
+            <summary>Все грейды в Lachestry</summary>
+            <ul>
+              {grades.toReversed().map(({ title, period }) => (
+                <li>{period.ru.split(' — ')[0]} — {title}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section projects-band" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="projects-title">Достижения</h2>
+        <a class="small-link" href={url('ru/about/#hackathons')}>Все хакатоны <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="achievements">
+        {HOME_ACHIEVEMENTS.map(({ image, title, badge, description, result, article }) => (
+          <article class="story">
+            <figure class="achievement-photo">
+              <Image
+                src={achievementImages[image].src}
+                alt={achievementImages[image].alt}
+                widths={[360, 640, 840]}
+                sizes="(max-width: 649px) calc(100vw - 38px), (max-width: 1436px) 31vw, 432px"
+                format="webp"
+                loading="lazy"
+              />
+            </figure>
+            <p class="eyebrow">{badge}</p>
+            <h3>
+              {article ? (
+                <a href={url(`ru/${article}/`)}>{title} <span class="story-arrow" aria-hidden="true">↗</span></a>
+              ) : title}
+            </h3>
+            <p>{description}</p>
+            <strong class="result">{result}</strong>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section blog-band" id="blog" aria-labelledby="blog-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="blog-title">Блог</h2>
+        <a class="small-link" href={url('ru/rss.xml')}>RSS <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      {posts.length ? (
+        <ul class="posts">
+          {posts.map((post) => (
+            <li class="post">
+              <a href={url(`ru/${slugOf(post)}/`)}>
+                <time datetime={formatDate(post.data.date)}>{postDate.format(post.data.date)}</time>
+                <span class="reading-time">{readingTime(post.body)} {T.ru.min}</span>
+                <h3>{post.data.title}</h3>
+                <p>{post.data.description}</p>
+                <span class="post-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : <p>{T.ru.empty}</p>}
+    </div>
+  </section>
+  <footer slot="footer" class="home-footer">
+    <div class="footer-content wrap">
+      <span>© {new Date().getFullYear()} {SITE.author.ru}</span>
+      <nav aria-label="Дополнительные ссылки">
+        <a href={url('en/')} lang="en">English</a>
+        <a href={url('ru/privacy/')}>Конфиденциальность</a>
+      </nav>
+    </div>
+  </footer>
+</Base>

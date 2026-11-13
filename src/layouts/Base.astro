@@ -9,15 +9,18 @@ interface Props {
   description: string;
   // Адрес этой же страницы на другом языке
   altHref?: string;
+  layout?: 'homepage';
 }
 
-const { lang, title, description, altHref } = Astro.props;
+const { lang, title, description, altHref, layout } = Astro.props;
 const t = T[lang];
+const isHomepage = layout === 'homepage';
 const other: Lang = lang === 'ru' ? 'en' : 'ru';
 const otherHref = altHref ?? url(`${other}/`);
-const fullTitle = title === t.blogTitle ? `${t.blogTitle} | ${SITE.author[lang]}` : `${title} | ${SITE.author[lang]}`;
+const fullTitle = `${title} | ${SITE.author[lang]}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const blogHref = url(`${lang}/`);
+const homeHref = url(`${lang}/`);
+const blogHref = lang === 'ru' ? `${homeHref}#blog` : homeHref;
 const aboutHref = url(`${lang}/about/`);
 ---
 
@@ -36,37 +39,49 @@ const aboutHref = url(`${lang}/about/`);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap"
-    />
+    {!isHomepage && (
+      <>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap"
+        />
+      </>
+    )}
   </head>
-  <body>
-    <header class="container site-header">
-      <a class="logo" href={blogHref}>{SITE.logo}</a>
-      <nav class="nav">
-        <a href={blogHref} aria-current={Astro.url.pathname === blogHref ? 'page' : undefined}>{t.blog}</a>
-        <a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{t.about}</a>
-      </nav>
-      <div class="header-right">
-        <div class="lang-switch">
-          <a href={lang === 'ru' ? Astro.url.pathname : otherHref} class={lang === 'ru' ? 'active' : undefined}>RU</a>
-          <a href={lang === 'en' ? Astro.url.pathname : otherHref} class={lang === 'en' ? 'active' : undefined}>EN</a>
+  <body class={layout}>
+    <slot name="header">
+      <header class="container site-header">
+        <a class="logo" href={homeHref}>{SITE.logo}</a>
+        <nav class="nav">
+          <a href={blogHref} aria-current={Astro.url.pathname === blogHref ? 'page' : undefined}>{t.blog}</a>
+          <a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{t.about}</a>
+        </nav>
+        <div class="header-right">
+          <div class="lang-switch">
+            <a href={lang === 'ru' ? Astro.url.pathname : otherHref} class={lang === 'ru' ? 'active' : undefined}>RU</a>
+            <a href={lang === 'en' ? Astro.url.pathname : otherHref} class={lang === 'en' ? 'active' : undefined}>EN</a>
+          </div>
+          {SITE.telegram && <a class="tg-btn" href={`https://t.me/${SITE.telegram}`}>@{SITE.telegram}</a>}
         </div>
-        {SITE.telegram && <a class="tg-btn" href={`https://t.me/${SITE.telegram}`}>@{SITE.telegram}</a>}
-      </div>
-    </header>
-    <main class="container">
+      </header>
+    </slot>
+    <main
+      class={isHomepage ? undefined : 'container'}
+      id={isHomepage ? 'main' : undefined}
+      tabindex={isHomepage ? -1 : undefined}
+    >
       <slot />
     </main>
-    <footer class="container site-footer">
-      <span>© {new Date().getFullYear()} {SITE.author[lang]}</span>
-      <span class="footer-links">
-        <a href={url(`${lang}/privacy/`)}>Privacy</a>
-        <a href={url(`${lang}/rss.xml`)}>RSS</a>
-      </span>
-    </footer>
+    <slot name="footer">
+      <footer class="container site-footer">
+        <span>© {new Date().getFullYear()} {SITE.author[lang]}</span>
+        <span class="footer-links">
+          <a href={url(`${lang}/privacy/`)}>Privacy</a>
+          <a href={url(`${lang}/rss.xml`)}>RSS</a>
+        </span>
+      </footer>
+    </slot>
   </body>
 </html>
