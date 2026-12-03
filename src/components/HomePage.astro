@@ -25,7 +25,6 @@ const achievementImages = {
 
 <Base lang="ru" title="Разработчик и автор блога" description="Senior-разработчик в Lachestry, капитан команды «Хардкод». Пишу о работе, жизни и ИИ." layout="homepage">
   <Fragment slot="header">
-    <a class="skip-link" href="#main">К содержанию</a>
     <header class="site-head wrap">
       <nav class="site-nav" aria-label="Разделы главной">
         <a href="#career">Карьера</a><a href="#projects">Достижения</a><a href="#blog">Блог</a>
@@ -145,13 +144,4 @@ const achievementImages = {
       ) : <p>{T.ru.empty}</p>}
     </div>
   </section>
-  <footer slot="footer" class="home-footer">
-    <div class="footer-content wrap">
-      <span>© {new Date().getFullYear()} {SITE.author.ru}</span>
-      <nav aria-label="Дополнительные ссылки">
-        <a href={url('en/')} lang="en">English</a>
-        <a href={url('ru/privacy/')}>Конфиденциальность</a>
-      </nav>
-    </div>
-  </footer>
 </Base>

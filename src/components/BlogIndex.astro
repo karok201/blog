@@ -14,15 +14,24 @@ const posts = await getPosts(lang);
 ---
 
 <Base lang={lang} title={t.blogTitle} description={t.blogLead}>
-  <section class="page-head">
-    <h1>{t.blogTitle}</h1>
-    <p class="lead">{t.blogLead}</p>
+  <section class="band">
+    <div class="wrap">
+      <div class="page-head">
+        <p class="eyebrow">{t.blog}</p>
+        <h1>{t.blogTitle}</h1>
+        <p class="lead">{t.blogLead}</p>
+      </div>
+    </div>
   </section>
-  {
-    posts.length > 0 ? (
-      <section class="grid">{posts.map((post) => <PostCard post={post} lang={lang} />)}</section>
-    ) : (
-      <p class="empty">{t.empty}</p>
-    )
-  }
+  <section class="band band--list">
+    <div class="wrap">
+      {posts.length > 0 ? (
+        <ul class="posts">
+          {posts.map((post) => <PostCard post={post} lang={lang} />)}
+        </ul>
+      ) : (
+        <p class="empty">{t.empty}</p>
+      )}
+    </div>
+  </section>
 </Base>

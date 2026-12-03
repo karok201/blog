@@ -39,48 +39,42 @@ const aboutHref = url(`${lang}/about/`);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
-    {!isHomepage && (
-      <>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap"
-        />
-      </>
-    )}
   </head>
   <body class={layout}>
+    <a class="skip-link" href="#main">К содержанию</a>
     <slot name="header">
-      <header class="container site-header">
-        <a class="logo" href={homeHref}>{SITE.logo}</a>
-        <nav class="nav">
-          <a href={blogHref} aria-current={Astro.url.pathname === blogHref ? 'page' : undefined}>{t.blog}</a>
+      <header class="site-head wrap">
+        <nav class="site-nav" aria-label={t.blog}>
+          <a href={blogHref}>{t.blog}</a>
           <a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{t.about}</a>
         </nav>
-        <div class="header-right">
+        <a class="brand" href={homeHref}>{SITE.logo}</a>
+        <div class="head-right">
           <div class="lang-switch">
             <a href={lang === 'ru' ? Astro.url.pathname : otherHref} class={lang === 'ru' ? 'active' : undefined}>RU</a>
             <a href={lang === 'en' ? Astro.url.pathname : otherHref} class={lang === 'en' ? 'active' : undefined}>EN</a>
           </div>
-          {SITE.telegram && <a class="tg-btn" href={`https://t.me/${SITE.telegram}`}>@{SITE.telegram}</a>}
+          {SITE.telegram && (
+            <a class="head-contact" href={`https://t.me/${SITE.telegram}`}>
+              Telegram <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </header>
     </slot>
-    <main
-      class={isHomepage ? undefined : 'container'}
-      id={isHomepage ? 'main' : undefined}
-      tabindex={isHomepage ? -1 : undefined}
-    >
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <slot name="footer">
-      <footer class="container site-footer">
-        <span>© {new Date().getFullYear()} {SITE.author[lang]}</span>
-        <span class="footer-links">
-          <a href={url(`${lang}/privacy/`)}>Privacy</a>
-          <a href={url(`${lang}/rss.xml`)}>RSS</a>
-        </span>
+      <footer class="site-footer">
+        <div class="wrap footer-content">
+          <span>© {new Date().getFullYear()} {SITE.author[lang]}</span>
+          <nav>
+            <a href={otherHref}>{lang === 'ru' ? 'English' : 'Русский'}</a>
+            <a href={url(`${lang}/privacy/`)}>{t.privacy}</a>
+            <a href={url(`${lang}/rss.xml`)}>RSS</a>
+          </nav>
+        </div>
       </footer>
     </slot>
   </body>

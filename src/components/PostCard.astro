@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import { T, type Lang } from '../config';
-import { url, slugOf, formatDate, readingTime, type Post } from '../utils';
+import { url, slugOf, readingTime, type Post } from '../utils';
 
 interface Props {
   post: Post;
@@ -9,18 +8,26 @@ interface Props {
 }
 
 const { post, lang } = Astro.props;
-const { title, description, date, tags, cover } = post.data;
+const { title, description, date, tags } = post.data;
+const dateFormat = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 ---
 
-<a class="card" href={url(`${lang}/${slugOf(post)}/`)}>
-  {cover && <Image class="card-cover" src={cover} alt="" width={840} />}
-  <div class="card-body">
-    <div class="meta">
-      <time datetime={date.toISOString()}>{formatDate(date)}</time>
-      <span>{readingTime(post.body)} {T[lang].min}</span>
-    </div>
+<li class="post">
+  <a href={url(`${lang}/${slugOf(post)}/`)}>
+    <time datetime={date.toISOString()}>{dateFormat.format(date)}</time>
+    <span class="reading-time">{readingTime(post.body)} {T[lang].min}</span>
     <h2>{title}</h2>
     <p>{description}</p>
-    {tags.length > 0 && <div class="tags">{tags.map((tag) => <span class="tag">{tag}</span>)}</div>}
-  </div>
-</a>
+    {tags.length > 0 && (
+      <ul class="tags">
+        {tags.map((tag) => <li class="tag">{tag}</li>)}
+      </ul>
+    )}
+    <span class="post-arrow" aria-hidden="true">↗</span>
+  </a>
+</li>
