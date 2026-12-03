@@ -2,8 +2,9 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
 import { SITE, SITE_URL, T, type Lang } from '../config';
-import { url, slugOf, readingTime, type Post } from '../utils';
+import { url, slugOf, readingTime, getPosts, langOf, type Post } from '../utils';
 
 interface Props { post: Post; lang: Lang; translation?: Post }
 const { post, lang, translation } = Astro.props;
@@ -13,6 +14,19 @@ const { Content } = await render(post);
 const indexHref = url(`${lang}/#blog`);
 const altHref = translation ? url(`${lang === 'ru' ? 'en' : 'ru'}/${slugOf(translation)}/`) : undefined;
 const href = url(`${lang}/${slugOf(post)}/`);
+
+// Похожие посты: сначала общие теги, потом свежие; при нехватке — из другого языка
+const rank = (p: Post) => p.data.tags.filter((tag) => tags.includes(tag)).length;
+const sameLang = (await getPosts(lang))
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => rank(b) - rank(a) || b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 2);
+const otherLangPosts = sameLang.length < 2
+  ? (await getPosts(lang === 'ru' ? 'en' : 'ru'))
+      .filter((p) => p.id !== translation?.id && !sameLang.some((s) => s.id === p.id))
+      .slice(0, 2 - sameLang.length)
+  : [];
+const suggestions = [...sameLang, ...otherLangPosts];
 
 // Для разметки Schema.org: объём и время чтения
 const words = post.body.trim().split(/\s+/).length;
@@ -55,6 +69,12 @@ const breadcrumbsLd = {
       {cover && <Image class="post-cover" src={cover} alt="" width={1280} />}
     </header>
     <div class="prose"><Content /></div>
+    {suggestions.length > 0 && (
+      <section class="more-posts" aria-labelledby="more-title">
+        <h2 id="more-title">{lang === 'ru' ? 'Читать ещё' : 'Read next'}</h2>
+        <ul>{suggestions.map((p) => <PostCard post={p} lang={langOf(p)} dateLang={lang} />)}</ul>
+      </section>
+    )}
     <footer class="post-foot">
       {tags.length > 0 && <p class="meta">{tags.join(' · ')}</p>}
       <nav><a href={indexHref}>{lang === 'ru' ? 'Вернуться к постам' : 'Back to posts'}</a>{altHref && <a href={altHref}>{t.otherLang}</a>}</nav>

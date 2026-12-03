@@ -2,12 +2,12 @@
 import { T, type Lang } from '../config';
 import { url, slugOf, readingTime, type Post } from '../utils';
 
-interface Props { post: Post; lang: Lang }
-const { post, lang } = Astro.props;
+interface Props { post: Post; lang: Lang; dateLang?: Lang }
+const { post, lang, dateLang = lang } = Astro.props;
 const { title, date, tags } = post.data;
 ---
 <li>
-  <p class="meta"><time datetime={date.toISOString()}>{date.toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' })}</time> · {readingTime(post.body)} {T[lang].min}</p>
+  <p class="meta"><time datetime={date.toISOString()}>{date.toLocaleDateString(dateLang, { dateStyle: 'long', timeZone: 'UTC' })}</time> · {readingTime(post.body)} {T[dateLang].min}</p>
   <h3><a href={url(`${lang}/${slugOf(post)}/`)}>{title}</a></h3>
   {tags.length > 0 && <p class="meta">{tags.join(' · ')}</p>}
 </li>

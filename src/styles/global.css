@@ -99,6 +99,19 @@ figcaption { margin-top: .5rem; }
 .prose table { display: block; overflow-x: auto; }
 .post-foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .post-foot nav { flex-wrap: wrap; margin-top: .75rem; }
+/* Перелинковка постов: «Читать ещё» под текстом */
+.more-posts { margin-top: 2.5rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+.more-posts h2 { font-size: 1.2rem; letter-spacing: -.02em; }
+.more-posts ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.1rem 0 0;
+}
+.more-posts li { padding-top: .7rem; border-top: 1px solid var(--rule); }
+.more-posts h3 { font-size: 1.3rem; margin: .35rem 0 .4rem; }
 .profile {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -132,7 +145,7 @@ figcaption { margin-top: .5rem; }
   .wrap, .reading { width: calc(100% - 2rem); }
   .mast nav { gap: .8rem; }
   .brand { font-size: 2rem; }
-  .profile, .chapter { grid-template-columns: 1fr; gap: 1.25rem; }
+  .profile, .chapter, .more-posts ul { grid-template-columns: 1fr; gap: 1.25rem; }
   .site-foot { align-items: flex-start; }
   .site-foot nav { gap: .5rem 1rem; }
 }
