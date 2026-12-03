@@ -25,10 +25,10 @@ const other = ru ? 'en' : 'ru';
     <img class="cover-photo" src={stadium.src} width={stadium.width} height={stadium.height}
       alt={ru ? 'Никита Бабиченко на трибуне стадиона' : 'Nikita Babichenko in the stadium stands'} fetchpriority="high" />
     <div class="wrap cover-copy">
-      <p class="eyebrow">{title}</p>
+      {!ru && <p class="eyebrow">{title}</p>}
       <h1 id="name">{first}<br />{last}</h1>
-      <p class="cover-intro">{introduction}</p>
-      <a href="#blog">{ru ? 'К записям' : 'Read the journal'} <span aria-hidden="true">↓</span></a>
+      {!ru && <p class="cover-intro">{introduction}</p>}
+      <a href="#blog">{ru ? 'К постам' : 'Read the journal'} <span aria-hidden="true">↓</span></a>
     </div>
   </section>
   <div class="wrap" id="blog" tabindex="-1">
