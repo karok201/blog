@@ -1,8 +1,18 @@
+export const SITE_URL = 'https://karok201.github.io/blog/';
+
 export const SITE = {
   logo: 'babich',
   author: { ru: 'Никита Бабиченко', en: 'Nikita Babichenko' },
   // Ник в Telegram без @. Пусто — кнопка в шапке скрыта.
   telegram: 'babichweb',
+  github: 'karok201',
+  jobTitle: { ru: 'Senior-разработчик', en: 'Senior software developer' },
+  employer: { name: 'Lachestry', url: 'https://lachestry.com' },
+  tagline: { ru: 'Разработчик · хакатоны · ИИ', en: 'Developer · hackathons · AI' },
+  description: {
+    ru: 'Никита Бабиченко — senior-разработчик в Lachestry, капитан команды «Хардкод» на хакатонах. Пишет о разработке, хакатонах и ИИ.',
+    en: 'Nikita Babichenko — senior software developer at Lachestry, captain of the Hardcode hackathon team. Notes on development, hackathons and AI.',
+  },
 };
 
 export const LANGS = ['ru', 'en'] as const;

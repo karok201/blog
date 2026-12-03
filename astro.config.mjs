@@ -5,5 +5,10 @@ export default defineConfig({
   site: 'https://karok201.github.io',
   base: '/blog',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Служебные страницы не нужны поисковикам
+      filter: (page) => !page.includes('/privacy/'),
+    }),
+  ],
 });

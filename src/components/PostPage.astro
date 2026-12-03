@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { SITE, T, type Lang } from '../config';
+import { SITE, SITE_URL, T, type Lang } from '../config';
 import { url, slugOf, readingTime, type Post } from '../utils';
 
 interface Props { post: Post; lang: Lang; translation?: Post }
@@ -12,8 +12,40 @@ const { title, description, date, tags, cover } = post.data;
 const { Content } = await render(post);
 const indexHref = url(`${lang}/#blog`);
 const altHref = translation ? url(`${lang === 'ru' ? 'en' : 'ru'}/${slugOf(translation)}/`) : undefined;
+const href = url(`${lang}/${slugOf(post)}/`);
+
+// Для разметки Schema.org: объём и время чтения
+const words = post.body.trim().split(/\s+/).length;
+const minutes = readingTime(post.body);
+
+const articleLd = {
+  '@type': 'BlogPosting',
+  '@id': `${new URL(href, Astro.site).href}#article`,
+  headline: title,
+  description,
+  url: new URL(href, Astro.site).href,
+  mainEntityOfPage: { '@id': `${new URL(href, Astro.site).href}#page` },
+  datePublished: date.toISOString(),
+  dateModified: date.toISOString(),
+  author: { '@id': `${SITE_URL}#person` },
+  publisher: { '@id': `${SITE_URL}#person` },
+  isPartOf: { '@id': `${SITE_URL}#website` },
+  image: new URL('og-default.jpg', SITE_URL).href,
+  wordCount: words,
+  timeRequired: `PT${minutes}M`,
+  ...(tags.length > 0 ? { articleSection: tags } : {}),
+  ...(lang === 'ru' ? { inLanguage: 'ru-RU' } : { inLanguage: 'en-US' }),
+};
+
+const breadcrumbsLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: SITE.author[lang], item: new URL(url(`${lang}/`), Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: title, item: new URL(href, Astro.site).href },
+  ],
+};
 ---
-<Base lang={lang} title={title} description={description} altHref={altHref}>
+<Base lang={lang} title={title} description={description} altHref={altHref} type="article" published={date} jsonLd={[articleLd, breadcrumbsLd]}>
   <article class="reading">
     <header class="post-head">
       <a class="back" href={indexHref}>{lang === 'ru' ? 'Все посты' : 'All posts'}</a>

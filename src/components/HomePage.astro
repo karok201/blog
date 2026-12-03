@@ -14,13 +14,15 @@ const ru = lang === 'ru';
 const name = SITE.author[lang];
 const [first, last] = name.split(' ');
 const title = ru ? 'Личный журнал' : 'Personal journal';
+// В <title> — имя первым: так сайт лучше отвечает на запрос «никита бабиченко»
+const seoTitle = ru ? 'Никита Бабиченко — личный журнал' : 'Nikita Babichenko — personal journal';
 const introduction = ru ? 'Пишу о разработке, хакатонах и жизни после дедлайна.' : 'Notes on development, hackathons and life after the deadline.';
 const posts = await getPosts(lang);
 const feature = posts.find(post => slugOf(post) === 'cyber-garden');
 const remaining = posts.filter(post => post !== feature);
 const other = ru ? 'en' : 'ru';
 ---
-<Base lang={lang} title={title} description={introduction} layout="homepage" altHref={url(`${other}/`)}>
+<Base lang={lang} title={seoTitle} description={introduction} layout="homepage" altHref={url(`${other}/`)}>
   <section class="cover" aria-labelledby="name">
     <img class="cover-photo" src={stadium.src} width={stadium.width} height={stadium.height}
       alt={ru ? 'Никита Бабиченко на трибуне стадиона' : 'Nikita Babichenko in the stadium stands'} fetchpriority="high" />

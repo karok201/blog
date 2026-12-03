@@ -13,7 +13,7 @@ const other: Lang = lang === 'ru' ? 'en' : 'ru';
 const tg = `https://t.me/${SITE.telegram}`;
 ---
 
-<Base lang={lang} title={t.privacy} description={t.privacy} altHref={url(`${other}/privacy/`)}>
+<Base lang={lang} title={t.privacy} description={t.privacy} altHref={url(`${other}/privacy/`)} noindex>
   <section class="reading">
       <a class="back" href={url(`${lang}/#blog`)}>{lang === 'ru' ? 'Все посты' : 'All posts'}</a>
       <div class="post-head">

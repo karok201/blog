@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# LLM-версия сайта для ИИ-краулеров и ассистентов
+# llms.txt: https://karok201.github.io/blog/llms.txt
+
+Sitemap: https://karok201.github.io/blog/sitemap-index.xml
