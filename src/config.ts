@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://karok201.github.io/blog/';
+export const SITE_URL = 'https://babichenko.dev/blog/';
 
 export const SITE = {
   logo: 'babich',
