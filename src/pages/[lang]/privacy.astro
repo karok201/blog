@@ -14,9 +14,8 @@ const tg = `https://t.me/${SITE.telegram}`;
 ---
 
 <Base lang={lang} title={t.privacy} description={t.privacy} altHref={url(`${other}/privacy/`)}>
-  <section class="band">
-    <div class="wrap">
-      <a class="back" href={url(`${lang}/`)}>‹ {t.back}</a>
+  <section class="reading">
+      <a class="back" href={url(`${lang}/#blog`)}>{lang === 'ru' ? 'Все записи' : 'All stories'}</a>
       <div class="post-head">
         <h1>{t.privacy}</h1>
       </div>
@@ -76,6 +75,5 @@ const tg = `https://t.me/${SITE.telegram}`;
           </div>
         )
       }
-    </div>
   </section>
 </Base>

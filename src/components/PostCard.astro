@@ -2,32 +2,12 @@
 import { T, type Lang } from '../config';
 import { url, slugOf, readingTime, type Post } from '../utils';
 
-interface Props {
-  post: Post;
-  lang: Lang;
-}
-
+interface Props { post: Post; lang: Lang }
 const { post, lang } = Astro.props;
-const { title, description, date, tags } = post.data;
-const dateFormat = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-US', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
+const { title, date, tags } = post.data;
 ---
-
-<li class="post">
-  <a href={url(`${lang}/${slugOf(post)}/`)}>
-    <time datetime={date.toISOString()}>{dateFormat.format(date)}</time>
-    <span class="reading-time">{readingTime(post.body)} {T[lang].min}</span>
-    <h2>{title}</h2>
-    <p>{description}</p>
-    {tags.length > 0 && (
-      <ul class="tags">
-        {tags.map((tag) => <li class="tag">{tag}</li>)}
-      </ul>
-    )}
-    <span class="post-arrow" aria-hidden="true">↗</span>
-  </a>
+<li>
+  <p class="meta"><time datetime={date.toISOString()}>{date.toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' })}</time> · {readingTime(post.body)} {T[lang].min}</p>
+  <h3><a href={url(`${lang}/${slugOf(post)}/`)}>{title}</a></h3>
+  {tags.length > 0 && <p class="meta">{tags.join(' · ')}</p>}
 </li>

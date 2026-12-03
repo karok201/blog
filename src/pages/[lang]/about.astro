@@ -1,83 +1,73 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { LANGS, SITE, T, type Lang } from '../../config';
 import { INTRO, JOBS, HACKATHONS } from '../../data/about';
 import { url } from '../../utils';
+import team from '../../assets/homepage/mts-team.jpg';
 
 export function getStaticPaths() {
-  return LANGS.map((lang) => ({ params: { lang } }));
+  return LANGS.map(lang => ({ params: { lang } }));
 }
-
 const lang = Astro.params.lang as Lang;
+const ru = lang === 'ru';
 const t = T[lang];
-const other: Lang = lang === 'ru' ? 'en' : 'ru';
 ---
-
-<Base lang={lang} title={t.about} description={INTRO[lang]} altHref={url(`${other}/about/`)}>
-  <section class="band">
-    <div class="wrap page-head">
-      <p class="eyebrow">{t.about}</p>
-      <h1>{SITE.author[lang]}</h1>
-      <p class="lead about-intro">{INTRO[lang]}</p>
-      <a class="text-link" href={`https://t.me/${SITE.telegram}`}>{t.write} →</a>
-    </div>
-  </section>
-
-  <section class="band band--stone" id="career">
-    <div class="wrap">
-      <h2 class="section-title">{t.career}</h2>
-      <ol class="timeline">
-        {
-          JOBS.map((job) => (
-            <li>
-              <div class="tl-head">
-                <h3>{job.company}</h3>
-                <span class="meta">{job.period[lang]}</span>
-              </div>
-              {job.grades && (
-                <ol class="grades">
-                  {job.grades.map((g, i) => (
-                    <li class={i === 0 ? 'current' : undefined}>
-                      <span class="grade">{g.title}</span>
-                      <span class="meta">{g.period[lang]}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="band" id="hackathons">
-    <div class="wrap">
-      <h2 class="section-title">{t.hackathons}</h2>
-      <p class="lead">{t.hackLead}</p>
-      <div class="hack-list">
-        {
-          HACKATHONS.map((h) => (
-            <article class="hack">
-              <p class="meta">{h.when[lang]}</p>
-              <h3>{h.event[lang]}</h3>
-              <p class="hack-result">{h.result[lang]}</p>
-              {h.project && (
-                <div class="hack-project">
-                  <p>
-                    <strong>{h.project.name[lang]}.</strong> {h.project.about[lang]}
-                  </p>
-                  <ul class="tags">
-                    {h.project.stack.map((s) => (
-                      <li class="tag">{s}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </article>
-          ))
-        }
+<Base lang={lang} title={t.about} description={INTRO[lang]} altHref={url(`${ru ? 'en' : 'ru'}/about/`)}>
+  <div class="wrap about">
+    <section class="profile">
+      <div>
+        <p class="eyebrow">{t.about}</p>
+        <h1>{SITE.author[lang]}</h1>
+        <p class="lead">{INTRO[lang]}</p>
+        {SITE.telegram && <a class="text-link" href={`https://t.me/${SITE.telegram}`}>{t.write}</a>}
       </div>
-    </div>
-  </section>
+      <figure>
+        <Image src={team} widths={[440, 800, 1120]} sizes="(max-width: 720px) 90vw, 45vw" format="webp"
+          alt={ru ? 'Команда с флагом ИКТИБ ЮФУ на MTS True Tech Hack' : 'The team holding the university flag at MTS True Tech Hack'} />
+        <figcaption>{ru ? 'С командой «Хардкод» на MTS True Tech Hack' : 'With Team Hardcode at MTS True Tech Hack'}</figcaption>
+      </figure>
+    </section>
+    <nav class="contents" aria-label={ru ? 'На этой странице' : 'On this page'}>
+      <a href="#career">{t.career}</a><a href="#hackathons">{t.hackathons}</a>
+    </nav>
+    <section class="chapter" id="career">
+      <h2>{t.career}</h2>
+      <div>
+        {JOBS.map(job => (
+          <article class="record">
+            <p class="meta">{job.period[lang]}</p>
+            <h3>{job.company}</h3>
+            {job.grades?.length ? (
+              <>
+                <p>{ru ? 'Начал с Junior 1. Сейчас —' : 'Started as Junior 1. Current role:'} {job.grades[0].title}.</p>
+                <details>
+                  <summary>{ru ? 'Как менялась роль' : 'Role history'}</summary>
+                  <ol class="grades">{job.grades.map(g => <li><strong>{g.title}</strong><span>{g.period[lang]}</span></li>)}</ol>
+                </details>
+              </>
+            ) : <p>{ru ? 'Первая работа разработчиком.' : 'My first developer role.'}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="chapter" id="hackathons">
+      <div><h2>{t.hackathons}</h2><p class="chapter-note">{ru ? 'Проекты команды «Хардкод»' : 'Projects with Team Hardcode'}</p></div>
+      <div>
+        {HACKATHONS.map(h => (
+          <article class="record">
+            <p class="meta">{h.when[lang]}</p>
+            <h3>{h.event[lang]}</h3>
+            <p class="result">{h.result[lang]}</p>
+            {h.project && <p><strong>{h.project.name[lang]}.</strong> {h.project.about[lang]}</p>}
+            {h.project && h.project.stack.length > 0 && <p class="meta">{h.project.stack.join(' · ')}</p>}
+            {h.article && <a class="text-link" href={url(`ru/${h.article}/`)} hreflang="ru">
+              {ru ? 'Читать в журнале' : 'Read the story in Russian'}
+              <span class="sr-only"> — {h.event[lang]}</span>
+            </a>}
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
 </Base>

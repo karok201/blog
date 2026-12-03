@@ -20,7 +20,7 @@ const otherHref = altHref ?? url(`${other}/`);
 const fullTitle = `${title} | ${SITE.author[lang]}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const homeHref = url(`${lang}/`);
-const blogHref = lang === 'ru' ? `${homeHref}#blog` : homeHref;
+const blogHref = `${homeHref}#blog`;
 const aboutHref = url(`${lang}/about/`);
 ---
 
@@ -32,7 +32,7 @@ const aboutHref = url(`${lang}/about/`);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang={other} href={new URL(otherHref, Astro.site)} />
+    {altHref && <link rel="alternate" hreflang={other} href={new URL(altHref, Astro.site)} />}
     <link rel="alternate" type="application/rss+xml" title={fullTitle} href={url(`${lang}/rss.xml`)} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <meta property="og:title" content={title} />
@@ -41,41 +41,25 @@ const aboutHref = url(`${lang}/about/`);
     <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
   </head>
   <body class={layout}>
-    <a class="skip-link" href="#main">К содержанию</a>
-    <slot name="header">
-      <header class="site-head wrap">
-        <nav class="site-nav" aria-label={t.blog}>
-          <a href={blogHref}>{t.blog}</a>
+    <a class="skip-link" href="#main">{lang === 'ru' ? 'К содержанию' : 'Skip to content'}</a>
+    <header class="masthead">
+      <div class="wrap mast">
+        <a class="brand" href={homeHref} aria-label={lang === 'ru' ? 'babich. — главная' : 'babich. — home'}>{SITE.logo}.</a>
+        <nav aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'}>
+          {!isHomepage && <a href={blogHref}>{t.blog}</a>}
           <a href={aboutHref} aria-current={Astro.url.pathname === aboutHref ? 'page' : undefined}>{t.about}</a>
+          <a href={url(`${lang}/rss.xml`)}>RSS</a>
         </nav>
-        <a class="brand" href={homeHref}>{SITE.logo}</a>
-        <div class="head-right">
-          <div class="lang-switch">
-            <a href={lang === 'ru' ? Astro.url.pathname : otherHref} class={lang === 'ru' ? 'active' : undefined}>RU</a>
-            <a href={lang === 'en' ? Astro.url.pathname : otherHref} class={lang === 'en' ? 'active' : undefined}>EN</a>
-          </div>
-          {SITE.telegram && (
-            <a class="head-contact" href={`https://t.me/${SITE.telegram}`}>
-              Telegram <span class="arrow" aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
-      </header>
-    </slot>
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
-    <slot name="footer">
-      <footer class="site-footer">
-        <div class="wrap footer-content">
-          <span>© {new Date().getFullYear()} {SITE.author[lang]}</span>
-          <nav>
-            <a href={otherHref}>{lang === 'ru' ? 'English' : 'Русский'}</a>
-            <a href={url(`${lang}/privacy/`)}>{t.privacy}</a>
-            <a href={url(`${lang}/rss.xml`)}>RSS</a>
-          </nav>
-        </div>
-      </footer>
-    </slot>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="wrap site-foot">
+      <span>© {new Date().getFullYear()} {SITE.author[lang]}</span>
+      <nav aria-label={lang === 'ru' ? 'Дополнительные ссылки' : 'More links'}>
+        {SITE.telegram && <a href={`https://t.me/${SITE.telegram}`}>Telegram</a>}
+        <a href={otherHref} lang={other}>{altHref ? (other === 'en' ? 'English' : 'Русский') : (other === 'en' ? 'English journal' : 'Журнал на русском')}</a>
+        <a href={url(`${lang}/privacy/`)}>{t.privacy}</a>
+      </nav>
+    </footer>
   </body>
 </html>

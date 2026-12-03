@@ -13,12 +13,12 @@ export async function GET(context: APIContext) {
   return rss({
     title: `${T[lang].blogTitle} | ${SITE.author[lang]}`,
     description: T[lang].blogLead,
-    site: context.site!,
+    site: new URL(url(`${lang}/`), context.site),
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.date,
-      link: url(`${lang}/${slugOf(post)}/`),
+      link: new URL(url(`${lang}/${slugOf(post)}/`), context.site).href,
     })),
   });
 }

@@ -1,5 +1,4 @@
 ---
-import BlogIndex from '../../components/BlogIndex.astro';
 import HomePage from '../../components/HomePage.astro';
 import { LANGS, type Lang } from '../../config';
 
@@ -10,4 +9,4 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 ---
 
-{lang === 'ru' ? <HomePage /> : <BlogIndex lang={lang} />}
+<HomePage lang={lang} />

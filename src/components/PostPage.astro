@@ -2,67 +2,30 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { T, type Lang } from '../config';
+import { SITE, T, type Lang } from '../config';
 import { url, slugOf, readingTime, type Post } from '../utils';
 
-interface Props {
-  post: Post;
-  lang: Lang;
-  // Перевод поста с тем же слагом, если есть
-  translation?: Post;
-}
-
+interface Props { post: Post; lang: Lang; translation?: Post }
 const { post, lang, translation } = Astro.props;
 const t = T[lang];
-const other: Lang = lang === 'ru' ? 'en' : 'ru';
 const { title, description, date, tags, cover } = post.data;
 const { Content } = await render(post);
-const indexHref = url(`${lang}/`) + (lang === 'ru' ? '#blog' : '');
-const altHref = translation ? url(`${other}/${slugOf(translation)}/`) : undefined;
-const parts = new Intl.DateTimeFormat(lang === 'ru' ? 'ru-RU' : 'en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-}).formatToParts(date);
-const part = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-const dateLabel = `${part('day')} ${part('month')} ${part('year')}`;
+const indexHref = url(`${lang}/#blog`);
+const altHref = translation ? url(`${lang === 'ru' ? 'en' : 'ru'}/${slugOf(translation)}/`) : undefined;
 ---
-
 <Base lang={lang} title={title} description={description} altHref={altHref}>
-  <article>
-    <header class="band band--post-head post-head">
-      <div class="wrap">
-        <a class="back" href={indexHref}>‹ {t.back}</a>
-        <p class="meta">
-          <time datetime={date.toISOString()}>{dateLabel}</time>
-          <span class="meta-dot" aria-hidden="true">·</span>
-          <span>{readingTime(post.body)} {t.min}</span>
-        </p>
-        <h1>{title}</h1>
-        <p class="lead">{description}</p>
-      </div>
-      {cover && (
-        <div class="wrap">
-          <Image class="post-cover" src={cover} alt="" width={1736} />
-        </div>
-      )}
+  <article class="reading">
+    <header class="post-head">
+      <a class="back" href={indexHref}>{lang === 'ru' ? 'Все записи' : 'All stories'}</a>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <p class="meta"><a href={url(`${lang}/about/`)}>{SITE.author[lang]}</a> · <time datetime={date.toISOString()}>{date.toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' })}</time> · {readingTime(post.body)} {t.min}</p>
+      {cover && <Image class="post-cover" src={cover} alt="" width={1280} />}
     </header>
-    <div class="band band--prose">
-      <div class="wrap">
-        <div class="prose">
-          <Content />
-        </div>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="post-foot">
-        {tags.length > 0 ? (
-          <ul class="tags">
-            {tags.map((tag) => <li class="tag">{tag}</li>)}
-          </ul>
-        ) : <span />}
-        {altHref && <a href={altHref}>{t.otherLang} ↗</a>}
-      </div>
-    </div>
+    <div class="prose"><Content /></div>
+    <footer class="post-foot">
+      {tags.length > 0 && <p class="meta">{tags.join(' · ')}</p>}
+      <nav><a href={indexHref}>{lang === 'ru' ? 'Вернуться к записям' : 'Back to stories'}</a>{altHref && <a href={altHref}>{t.otherLang}</a>}</nav>
+    </footer>
   </article>
 </Base>
