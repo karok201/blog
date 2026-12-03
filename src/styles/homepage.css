@@ -37,7 +37,7 @@
 }
 .feature h2 { font-size: clamp(2.4rem, 4.4vw, 4.45rem); margin: .7rem 0 1.1rem; line-height: 1.03; }
 .feature h2 + p { color: var(--muted); max-width: 37ch; }
-.feature img { width: 100%; aspect-ratio: 1.67; object-fit: cover; object-position: 50% 42%; }
+.feature img { width: 100%; height: auto; }
 .read { display: flex; align-items: baseline; gap: .85rem; margin-top: 1.25rem; }
 .read a { font-weight: 600; color: var(--accent); }
 .read span { font-size: .875rem; color: var(--muted); }

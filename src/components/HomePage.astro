@@ -5,7 +5,7 @@ import PostCard from './PostCard.astro';
 import { SITE, T, type Lang } from '../config';
 import { getPosts, readingTime, slugOf, url } from '../utils';
 import stadium from '../assets/homepage/stadium.webp';
-import team from '../assets/sberbiznesvaib/team.jpg';
+import team from '../assets/cyber-garden/team.jpg';
 import '../styles/homepage.css';
 
 interface Props { lang: Lang }
@@ -16,7 +16,7 @@ const [first, last] = name.split(' ');
 const title = ru ? 'Личный журнал' : 'Personal journal';
 const introduction = ru ? 'Пишу о разработке, хакатонах и жизни после дедлайна.' : 'Notes on development, hackathons and life after the deadline.';
 const posts = await getPosts(lang);
-const feature = posts.find(post => slugOf(post) === 'sberbiznesvaib');
+const feature = posts.find(post => slugOf(post) === 'cyber-garden');
 const remaining = posts.filter(post => post !== feature);
 const other = ru ? 'en' : 'ru';
 ---
@@ -35,20 +35,20 @@ const other = ru ? 'en' : 'ru';
     {feature && (
       <article class="feature">
         <div>
-          <p class="eyebrow">{ru ? 'История с хакатона' : 'Hackathon story'}</p>
-          <h2><a href={url(`${lang}/${slugOf(feature)}/`)}>{ru ? 'Как научить ИИ сверять документы' : feature.data.title}</a></h2>
+          <p class="eyebrow">{ru ? 'Пост с хакатона' : 'Hackathon post'}</p>
+          <h2><a href={url(`${lang}/${slugOf(feature)}/`)}>{feature.data.title}</a></h2>
           <p>{feature.data.description}</p>
-          <div class="read"><a href={url(`${lang}/${slugOf(feature)}/`)}>{ru ? 'Читать историю' : 'Read the story'}</a><span>{readingTime(feature.body)} {T[lang].min}</span></div>
+          <div class="read"><a href={url(`${lang}/${slugOf(feature)}/`)}>{ru ? 'Читать пост' : 'Read the post'}</a><span>{readingTime(feature.body)} {T[lang].min}</span></div>
         </div>
         <figure>
           <Image src={team} widths={[480, 800, 1280]} sizes="(max-width: 720px) 90vw, 46vw" format="webp" loading="lazy"
-            alt={ru ? 'Команда с сертификатом СберБизнесВайб' : 'The team with their SberBusinessVibe certificate'} />
-          <figcaption>{ru ? 'Команда «Хардкод» на СберБизнесВайб' : 'Team Hardcode at SberBusinessVibe'}</figcaption>
+            alt={ru ? 'Пять участников команды на сцене, один из них говорит в микрофон' : 'Five team members on stage, one speaking into a microphone'} />
+          <figcaption>{ru ? 'Команда «Хардкод» на Cyber Garden в Таганроге' : 'Team Hardcode at Cyber Garden in Taganrog'}</figcaption>
         </figure>
       </article>
     )}
     <section class="archive" aria-labelledby="blog-title">
-      <h2 id="blog-title">{feature ? (ru ? 'Ещё в журнале' : 'More stories') : T[lang].blog}</h2>
+      <h2 id="blog-title">{feature ? (ru ? 'Ещё в журнале' : 'More posts') : T[lang].blog}</h2>
       {remaining.length > 0 && <ul class="posts">{remaining.map(post => <PostCard post={post} lang={lang} />)}</ul>}
       {!posts.length && <p>{T[lang].empty}</p>}
     </section>

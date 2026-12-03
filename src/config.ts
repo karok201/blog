@@ -10,7 +10,7 @@ export type Lang = (typeof LANGS)[number];
 
 export const T = {
   ru: {
-    blog: 'Записи',
+    blog: 'Посты',
     blogTitle: 'Блог',
     blogLead: 'Мысли о жизни, работе и ИИ.',
     back: 'Назад',
@@ -25,7 +25,7 @@ export const T = {
     write: 'Написать в Telegram',
   },
   en: {
-    blog: 'Stories',
+    blog: 'Posts',
     blogTitle: 'Blog',
     blogLead: 'Thoughts on life, work and AI.',
     back: 'Back',

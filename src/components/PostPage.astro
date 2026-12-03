@@ -16,7 +16,7 @@ const altHref = translation ? url(`${lang === 'ru' ? 'en' : 'ru'}/${slugOf(trans
 <Base lang={lang} title={title} description={description} altHref={altHref}>
   <article class="reading">
     <header class="post-head">
-      <a class="back" href={indexHref}>{lang === 'ru' ? 'Все записи' : 'All stories'}</a>
+      <a class="back" href={indexHref}>{lang === 'ru' ? 'Все посты' : 'All posts'}</a>
       <h1>{title}</h1>
       <p class="lead">{description}</p>
       <p class="meta"><a href={url(`${lang}/about/`)}>{SITE.author[lang]}</a> · <time datetime={date.toISOString()}>{date.toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' })}</time> · {readingTime(post.body)} {t.min}</p>
@@ -25,7 +25,7 @@ const altHref = translation ? url(`${lang === 'ru' ? 'en' : 'ru'}/${slugOf(trans
     <div class="prose"><Content /></div>
     <footer class="post-foot">
       {tags.length > 0 && <p class="meta">{tags.join(' · ')}</p>}
-      <nav><a href={indexHref}>{lang === 'ru' ? 'Вернуться к записям' : 'Back to stories'}</a>{altHref && <a href={altHref}>{t.otherLang}</a>}</nav>
+      <nav><a href={indexHref}>{lang === 'ru' ? 'Вернуться к постам' : 'Back to posts'}</a>{altHref && <a href={altHref}>{t.otherLang}</a>}</nav>
     </footer>
   </article>
 </Base>

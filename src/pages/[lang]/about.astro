@@ -62,7 +62,7 @@ const t = T[lang];
             {h.project && <p><strong>{h.project.name[lang]}.</strong> {h.project.about[lang]}</p>}
             {h.project && h.project.stack.length > 0 && <p class="meta">{h.project.stack.join(' · ')}</p>}
             {h.article && <a class="text-link" href={url(`ru/${h.article}/`)} hreflang="ru">
-              {ru ? 'Читать в журнале' : 'Read the story in Russian'}
+              {ru ? 'Читать пост' : 'Read the post in Russian'}
               <span class="sr-only"> — {h.event[lang]}</span>
             </a>}
           </article>
