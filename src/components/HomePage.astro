@@ -18,8 +18,11 @@ const title = ru ? 'Личный журнал' : 'Personal journal';
 const seoTitle = ru ? 'Никита Бабиченко — личный журнал' : 'Nikita Babichenko — personal journal';
 const introduction = ru ? 'Пишу о разработке, хакатонах и жизни после дедлайна.' : 'Notes on development, hackathons and life after the deadline.';
 const posts = await getPosts(lang);
-const feature = posts.find(post => slugOf(post) === 'cyber-garden');
+const featureSlug = ru ? 'dictator-telegram' : 'cyber-garden';
+const feature = posts.find(post => slugOf(post) === featureSlug);
+const featureImage = ru ? feature?.data.cover : team;
 const remaining = posts.filter(post => post !== feature);
+if (ru) remaining.sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
 const other = ru ? 'en' : 'ru';
 ---
 <Base lang={lang} title={seoTitle} description={introduction} layout="homepage" altHref={url(`${other}/`)}>
@@ -37,16 +40,18 @@ const other = ru ? 'en' : 'ru';
     {feature && (
       <article class="feature">
         <div>
-          <p class="eyebrow">{ru ? 'Пост с хакатона' : 'Hackathon post'}</p>
+          <p class="eyebrow">{ru ? 'Главный пост' : 'Hackathon post'}</p>
           <h2><a href={url(`${lang}/${slugOf(feature)}/`)}>{feature.data.title}</a></h2>
           <p>{feature.data.description}</p>
           <div class="read"><a href={url(`${lang}/${slugOf(feature)}/`)}>{ru ? 'Читать пост' : 'Read the post'}</a><span>{readingTime(feature.body)} {T[lang].min}</span></div>
         </div>
-        <figure>
-          <Image src={team} widths={[480, 800, 1280]} sizes="(max-width: 720px) 90vw, 46vw" format="webp" loading="lazy"
-            alt={ru ? 'Пять участников команды на сцене, один из них говорит в микрофон' : 'Five team members on stage, one speaking into a microphone'} />
-          <figcaption>{ru ? 'Команда «Хардкод» на Cyber Garden в Таганроге' : 'Team Hardcode at Cyber Garden in Taganrog'}</figcaption>
-        </figure>
+        {featureImage && (
+          <figure>
+            <Image src={featureImage} widths={[480, 800, 1280]} sizes="(max-width: 720px) 90vw, 46vw" format="webp" loading="lazy"
+              alt={ru ? 'БМВ в заносе под надписью «Диктатор выбирает китайские модели»' : 'Five team members on stage, one speaking into a microphone'} />
+            {!ru && <figcaption>Team Hardcode at Cyber Garden in Taganrog</figcaption>}
+          </figure>
+        )}
       </article>
     )}
     <section class="archive" aria-labelledby="blog-title">
